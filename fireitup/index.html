@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hot Dog Machine ($FIREITUP)</title>
+  <meta name="description" content="You fire that thing up yet or what? The holiday gift of a lifetime, now spinning 24/7 on Solana." />
+  <meta property="og:title" content="Hot Dog Machine ($FIREITUP)" />
+  <meta property="og:description" content="You fire that thing up yet or what? Spin the holiday hot dog roller." />
+  <meta property="og:image" content="https://pumpyard.github.io/fireitup/logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
+  <style>
+    :root { --bg:#120804; --ink:#fff4e6; --muted:#e0b48a; --hot:#ff6a1a; --gold:#ffd166; --line:rgba(255,180,90,.25); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif;
+      background: radial-gradient(900px 500px at 50% -10%, #5a2208, transparent 60%), var(--bg); }
+    main { width:min(760px, calc(100% - 32px)); margin:0 auto; padding:36px 0 64px; }
+    .logo { width:min(280px, 72vw); aspect-ratio:1; border-radius:28px; display:block; margin:0 auto 18px; box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(255,90,20,.25); }
+    h1 { text-align:center; font-size:clamp(36px, 8vw, 64px); margin:0; letter-spacing:-.03em; }
+    .tick { text-align:center; color:var(--gold); font-weight:800; letter-spacing:.18em; margin:6px 0 12px; }
+    .lead { text-align:center; color:var(--muted); font-size:18px; margin:0 auto 22px; max-width:36em; }
+    .card { background:rgba(30,12,6,.72); border:1px solid var(--line); border-radius:22px; padding:18px; margin-top:16px; }
+    .ca { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; font-size:15px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    button, a.btn { appearance:none; border:0; cursor:pointer; text-decoration:none; font-weight:800; border-radius:999px; padding:12px 16px; color:#1a0b04; background:linear-gradient(180deg,#ffd166,#ff8a2a); }
+    a.btn.alt, button.alt { background:transparent; color:var(--ink); border:1px solid var(--line); }
+    label { display:block; font-weight:700; margin-bottom:8px; }
+    input[type=range] { width:100%; accent-color:var(--hot); }
+    .stage { margin-top:14px; height:150px; border-radius:16px; background:#1b0d08; position:relative; overflow:hidden; border:1px solid var(--line); }
+    .dog { position:absolute; left:8%; width:84%; height:18px; border-radius:999px; background:linear-gradient(90deg,#8a3b12,#d2652a,#8a3b12); box-shadow:0 0 12px rgba(255,120,30,.35); }
+    .status { margin-top:12px; font-weight:800; color:var(--gold); min-height:1.4em; }
+    .note { color:var(--muted); font-size:13px; text-align:center; margin-top:22px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="./logo.jpg" alt="Hot Dog Machine logo" />
+    <h1>Hot Dog Machine</h1>
+    <div class="tick">$FIREITUP</div>
+    <p class="lead">You fire that thing up yet or what? The holiday gift of a lifetime, now spinning 24/7 on Solana.</p>
+
+    <section class="card">
+      <div>Contract address</div>
+      <div class="ca" id="ca">9W5wxBxocwzbQLxVX58YugWFWjAGzJkJWbGQmAbQNXWn</div>
+      <div class="row">
+        <button id="copy" type="button">Copy CA</button>
+        <a class="btn alt" href="https://pump.fun/coin/9W5wxBxocwzbQLxVX58YugWFWjAGzJkJWbGQmAbQNXWn" target="_blank" rel="noopener">Open on pump.fun</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <label for="heat">Roller heat dial: <span id="heatVal">3</span> / 10</label>
+      <input id="heat" type="range" min="0" max="10" value="3" />
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="dog" style="top:22px"></div>
+        <div class="dog" style="top:58px"></div>
+        <div class="dog" style="top:94px"></div>
+      </div>
+      <div class="status" id="status">Warm-up. Give it a crank.</div>
+      <div class="row">
+        <button id="fire" type="button">Fire it up</button>
+      </div>
+    </section>
+    <p class="note">Meme coin with no intrinsic value. Not financial advice.</p>
+  </main>
+  <script>
+    const ca = document.getElementById('ca').textContent.trim();
+    const copy = document.getElementById('copy');
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(ca); copy.textContent = 'Copied'; }
+      catch { copy.textContent = 'Copy failed'; }
+      setTimeout(() => copy.textContent = 'Copy CA', 1400);
+    });
+    const heat = document.getElementById('heat');
+    const heatVal = document.getElementById('heatVal');
+    const status = document.getElementById('status');
+    const dogs = [...document.querySelectorAll('.dog')];
+    const lines = [
+      'Cold rollers. Nobody fired it up.',
+      'A little warmth. Still waiting.',
+      'Getting toasty.',
+      'Warm-up. Give it a crank.',
+      'Rollers turning. Smells like the holidays.',
+      'Proper spin. Gift of a lifetime energy.',
+      'Sizzling. You fired that thing up.',
+      'Hot. The countertop is glowing.',
+      'Very hot. Do not touch the glass.',
+      'Blazing holiday roller.',
+      'MAX FIRE. It is spinning 24/7.'
+    ];
+    let spin = 0;
+    function paint() {
+      const v = Number(heat.value);
+      heatVal.textContent = String(v);
+      status.textContent = lines[v];
+      dogs.forEach((d, i) => {
+        d.style.filter = 'brightness(' + (0.7 + v * 0.08) + ') saturate(' + (0.8 + v * 0.12) + ')';
+        d.style.transform = 'translateX(' + Math.sin(spin / 8 + i) * (v * 1.6) + 'px)';
+      });
+    }
+    heat.addEventListener('input', paint);
+    document.getElementById('fire').addEventListener('click', () => {
+      heat.value = '10';
+      paint();
+    });
+    function loop() { spin += 1 + Number(heat.value) * 0.35; paint(); requestAnimationFrame(loop); }
+    loop();
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meme Reset ($MEMERESET)</title>
+  <meta name="description" content="2027 Meme Reset: back to chaotic human-made surreal memes, zero AI slop." />
+  <meta property="og:title" content="Meme Reset ($MEMERESET)" />
+  <meta property="og:description" content="Hit the reset button. Chaotic human-made surreal memes." />
+  <meta property="og:image" content="https://pumpyard.github.io/memereset/logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
+  <style>
+    :root { --bg:#07060d; --ink:#f7f2ff; --muted:#b7a8d6; --red:#ff2d4a; --cyan:#3df0ff; --yellow:#ffe14a; --line:rgba(255,80,140,.28); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif;
+      background: radial-gradient(800px 480px at 20% 0%, #3a1048, transparent 55%), radial-gradient(700px 420px at 90% 10%, #102848, transparent 50%), var(--bg); }
+    body.chaos { animation: shake .18s linear infinite; }
+    @keyframes shake { 0%{transform:translate(0,0)} 25%{transform:translate(2px,-2px)} 50%{transform:translate(-2px,1px)} 75%{transform:translate(1px,2px)} 100%{transform:translate(0,0)} }
+    main { width:min(760px, calc(100% - 32px)); margin:0 auto; padding:36px 0 64px; }
+    .logo { width:min(280px, 72vw); aspect-ratio:1; border-radius:28px; display:block; margin:0 auto 18px; box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(255,40,90,.28); }
+    h1 { text-align:center; font-size:clamp(36px, 8vw, 64px); margin:0; letter-spacing:-.03em; }
+    .tick { text-align:center; color:var(--cyan); font-weight:800; letter-spacing:.18em; margin:6px 0 12px; }
+    .lead { text-align:center; color:var(--muted); font-size:18px; margin:0 auto 22px; max-width:38em; }
+    .card { background:rgba(16,10,28,.75); border:1px solid var(--line); border-radius:22px; padding:18px; margin-top:16px; }
+    .ca { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; font-size:15px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    button, a.btn { appearance:none; border:0; cursor:pointer; text-decoration:none; font-weight:800; border-radius:999px; padding:12px 16px; color:#1a0610; background:linear-gradient(180deg,#ffe14a,#ff4d6d); }
+    a.btn.alt { background:transparent; color:var(--ink); border:1px solid var(--line); }
+    .clock { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; text-align:center; }
+    .clock b { display:block; font-size:clamp(28px, 7vw, 46px); font-variant-numeric:tabular-nums; }
+    .clock span { color:var(--muted); font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+    .chaosbox { margin-top:12px; min-height:88px; border-radius:16px; border:1px dashed var(--line); display:grid; place-items:center; text-align:center; padding:12px; font-size:22px; font-weight:800; }
+    .note { color:var(--muted); font-size:13px; text-align:center; margin-top:22px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="./logo.jpg" alt="Meme Reset logo" />
+    <h1>Meme Reset</h1>
+    <div class="tick">$MEMERESET</div>
+    <p class="lead">2027 Meme Reset: back to chaotic human-made surreal memes, zero AI slop.</p>
+
+    <section class="card">
+      <div>Contract address</div>
+      <div class="ca" id="ca">6pTH8rNpjPtHbinSxeXBZ7hyx6iyEw6AwzXrtnM2TgCd</div>
+      <div class="row">
+        <button id="copy" type="button">Copy CA</button>
+        <a class="btn alt" href="https://pump.fun/coin/6pTH8rNpjPtHbinSxeXBZ7hyx6iyEw6AwzXrtnM2TgCd" target="_blank" rel="noopener">Open on pump.fun</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="font-weight:800;margin-bottom:10px">Countdown to the 2027 meme reset</div>
+      <div class="clock">
+        <div><b id="d">--</b><span>Days</span></div>
+        <div><b id="h">--</b><span>Hours</span></div>
+        <div><b id="m">--</b><span>Mins</span></div>
+        <div><b id="s">--</b><span>Secs</span></div>
+      </div>
+      <div class="chaosbox" id="chaos">Press chaos. Make it weird.</div>
+      <div class="row">
+        <button id="boom" type="button">Chaos button</button>
+      </div>
+    </section>
+    <p class="note">Meme coin with no intrinsic value. Not financial advice.</p>
+  </main>
+  <script>
+    const ca = document.getElementById('ca').textContent.trim();
+    const copy = document.getElementById('copy');
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(ca); copy.textContent = 'Copied'; }
+      catch { copy.textContent = 'Copy failed'; }
+      setTimeout(() => copy.textContent = 'Copy CA', 1400);
+    });
+    const target = new Date('2027-01-01T00:00:00-05:00').getTime();
+    function tick() {
+      let diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+      const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+      const m = Math.floor(diff / 60000); diff -= m * 60000;
+      const s = Math.floor(diff / 1000);
+      document.getElementById('d').textContent = d;
+      document.getElementById('h').textContent = String(h).padStart(2,'0');
+      document.getElementById('m').textContent = String(m).padStart(2,'0');
+      document.getElementById('s').textContent = String(s).padStart(2,'0');
+    }
+    tick(); setInterval(tick, 1000);
+    const bits = [
+      'a pigeon in a tiny suit filing taxes',
+      'the moon buffering',
+      'soup that remembers your birthday',
+      'a staircase leading into a sandwich',
+      'two chairs arguing about Tuesday',
+      'a fish driving a shopping cart uphill',
+      'the color beige, but louder',
+      'a calendar that only says soon'
+    ];
+    document.getElementById('boom').addEventListener('click', () => {
+      document.body.classList.add('chaos');
+      const pick = bits[Math.floor(Math.random() * bits.length)];
+      document.getElementById('chaos').textContent = pick;
+      document.body.style.filter = 'hue-rotate(' + Math.floor(Math.random()*360) + 'deg)';
+      setTimeout(() => document.body.classList.remove('chaos'), 700);
+    });
+  </script>
+</body>
+</html>

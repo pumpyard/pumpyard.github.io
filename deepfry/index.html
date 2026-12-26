@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deep Fry ($DEEPFRY)</title>
+  <meta name="description" content="Maximum saturation, zero AI slop. The surreal deep-fried meme revival on Solana." />
+  <meta property="og:title" content="Deep Fry ($DEEPFRY)" />
+  <meta property="og:description" content="Drop an image in the fryer and crank the saturation." />
+  <meta property="og:image" content="https://pumpyard.github.io/deepfry/logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
+  <style>
+    :root { --bg:#12040c; --ink:#fff7d6; --muted:#f0c27a; --pink:#ff3df0; --cyan:#2ef0ff; --line:rgba(255,80,220,.28); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif;
+      background: radial-gradient(800px 460px at 50% -8%, #6a1048, transparent 58%), var(--bg); }
+    main { width:min(760px, calc(100% - 32px)); margin:0 auto; padding:36px 0 64px; }
+    .logo { width:min(280px, 72vw); aspect-ratio:1; border-radius:28px; display:block; margin:0 auto 18px; box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(255,60,200,.28); }
+    h1 { text-align:center; font-size:clamp(36px, 8vw, 64px); margin:0; letter-spacing:-.03em; }
+    .tick { text-align:center; color:var(--cyan); font-weight:800; letter-spacing:.18em; margin:6px 0 12px; }
+    .lead { text-align:center; color:var(--muted); font-size:18px; margin:0 auto 22px; max-width:38em; }
+    .card { background:rgba(28,6,22,.76); border:1px solid var(--line); border-radius:22px; padding:18px; margin-top:16px; }
+    .ca { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; font-size:15px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+    button, a.btn { appearance:none; border:0; cursor:pointer; text-decoration:none; font-weight:800; border-radius:999px; padding:12px 16px; color:#1a0614; background:linear-gradient(180deg,#ffe14a,#ff3df0); }
+    a.btn.alt { background:transparent; color:var(--ink); border:1px solid var(--line); }
+    canvas { width:100%; max-height:420px; object-fit:contain; background:#090208; border-radius:16px; display:block; margin-top:12px; }
+    input[type=range] { width:100%; accent-color:var(--pink); }
+    label { display:block; font-weight:800; margin-top:12px; }
+    .note { color:var(--muted); font-size:13px; text-align:center; margin-top:22px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" id="logo" src="./logo.jpg" alt="Deep Fry logo" />
+    <h1>Deep Fry</h1>
+    <div class="tick">$DEEPFRY</div>
+    <p class="lead">Maximum saturation, zero AI slop. The surreal deep-fried meme revival on Solana.</p>
+
+    <section class="card">
+      <div>Contract address</div>
+      <div class="ca" id="ca">BUYHS9c534bqx32wgpb6g2r7xMTKKPZqMpJvKWd897c4</div>
+      <div class="row">
+        <button id="copy" type="button">Copy CA</button>
+        <a class="btn alt" href="https://pump.fun/coin/BUYHS9c534bqx32wgpb6g2r7xMTKKPZqMpJvKWd897c4" target="_blank" rel="noopener">Open on pump.fun</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="font-weight:800">Live image deep-fryer</div>
+      <p style="color:var(--muted);margin:6px 0 0">Uses the logo until you drop in your own picture. Nothing is uploaded.</p>
+      <div class="row">
+        <input id="file" type="file" accept="image/*" />
+      </div>
+      <label for="fry">Fry level: <span id="fryVal">40</span></label>
+      <input id="fry" type="range" min="0" max="100" value="40" />
+      <canvas id="cv" width="800" height="800"></canvas>
+      <div class="row">
+        <button id="dl" type="button">Download fried image</button>
+      </div>
+    </section>
+    <p class="note">Meme coin with no intrinsic value. Not financial advice.</p>
+  </main>
+  <script>
+    const ca = document.getElementById('ca').textContent.trim();
+    const copy = document.getElementById('copy');
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(ca); copy.textContent = 'Copied'; }
+      catch { copy.textContent = 'Copy failed'; }
+      setTimeout(() => copy.textContent = 'Copy CA', 1400);
+    });
+    const cv = document.getElementById('cv');
+    const ctx = cv.getContext('2d');
+    const fry = document.getElementById('fry');
+    const fryVal = document.getElementById('fryVal');
+    let img = new Image();
+    img.onload = draw;
+    img.src = './logo.jpg';
+    document.getElementById('file').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      const next = new Image();
+      next.onload = () => { img = next; draw(); URL.revokeObjectURL(url); };
+      next.src = url;
+    });
+    fry.addEventListener('input', draw);
+    function draw() {
+      const level = Number(fry.value);
+      fryVal.textContent = String(level);
+      const size = 800;
+      cv.width = size; cv.height = size;
+      const sat = 100 + level * 8;
+      const con = 100 + level * 1.6;
+      ctx.filter = 'saturate(' + sat + '%) contrast(' + con + '%) brightness(' + (100 + level * 0.25) + '%)';
+      ctx.drawImage(img, 0, 0, size, size);
+      ctx.filter = 'none';
+      if (level > 15) {
+        const image = ctx.getImageData(0, 0, size, size);
+        const d = image.data;
+        const noise = level * 0.9;
+        for (let i = 0; i < d.length; i += 16) {
+          const n = (Math.random() - 0.5) * noise;
+          d[i] = Math.max(0, Math.min(255, d[i] + n));
+          d[i+1] = Math.max(0, Math.min(255, d[i+1] + n * 0.6));
+          d[i+2] = Math.max(0, Math.min(255, d[i+2] - n * 0.4));
+        }
+        ctx.putImageData(image, 0, 0);
+      }
+      if (level > 55) {
+        ctx.globalAlpha = Math.min(0.35, (level - 55) / 140);
+        ctx.fillStyle = '#ff00aa';
+        ctx.fillRect(0, 0, size, size);
+        ctx.globalAlpha = 1;
+      }
+    }
+    document.getElementById('dl').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = 'deepfry.jpg';
+      a.href = cv.toDataURL('image/jpeg', 0.9);
+      a.click();
+    });
+  </script>
+</body>
+</html>
