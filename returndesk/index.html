@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RETURN DESK — $RETURNDESK</title>
+<meta name="description" content="Dec 26. No receipt. Store credit only. Stamp your 2026 Solana bags at the Return Desk.">
+<meta property="og:title" content="RETURN DESK — $RETURNDESK">
+<meta property="og:description" content="Dec 26. No receipt. Store credit only.">
+<meta property="og:image" content="https://pumpyard.github.io/returndesk/logo.jpg">
+<link rel="icon" href="logo.jpg">
+<style>
+  :root {
+    --bg: #070b14;
+    --ink: #f4f1ea;
+    --muted: #8b9bb4;
+    --red: #ff3333;
+    --red-dim: #b81d1d;
+    --visor: #29e378;
+    --teal: #34d5eb;
+    --paper: #f6f2e7;
+    --paper-ink: #171717;
+    --line: rgba(244, 241, 234, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 18% 8%, rgba(52, 213, 235, 0.12), transparent 38%),
+      radial-gradient(circle at 82% 14%, rgba(255, 51, 51, 0.14), transparent 40%);
+  }
+  a { color: inherit; }
+
+  .ticker-bar {
+    width: 100%;
+    border-bottom: 1px solid var(--line);
+    padding: 9px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--visor);
+    box-shadow: 0 0 10px var(--visor);
+    margin-right: 8px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    transition: color .15s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 36px 20px 72px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 28px;
+    align-items: center;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--red);
+  }
+  .logo-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 2px solid var(--teal);
+    box-shadow: 0 0 36px rgba(52, 213, 235, 0.22);
+    display: block;
+  }
+  .kicker {
+    color: var(--visor);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  h1 {
+    margin: 0;
+    font-family: Impact, "Arial Black", system-ui, sans-serif;
+    font-size: clamp(44px, 7vw, 78px);
+    line-height: 0.94;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .tagline {
+    margin: 12px 0 18px;
+    font-size: clamp(16px, 2.2vw, 21px);
+    color: var(--muted);
+    max-width: 58ch;
+  }
+  .ca-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .ca-label {
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  .ca-code {
+    color: var(--ink);
+    word-break: break-all;
+    user-select: all;
+  }
+  .btn-inline {
+    background: transparent;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+    padding: 5px 11px;
+    font: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .btn-inline:hover {
+    background: var(--teal);
+    color: #061018;
+  }
+
+  .counter-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 44px;
+    margin-top: 38px;
+    align-items: start;
+  }
+
+  .section-title {
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin: 0 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .field {
+    margin-bottom: 18px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field input, .field select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--line);
+    color: var(--ink);
+    font: inherit;
+    font-size: 18px;
+    padding: 8px 2px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .field input:focus, .field select:focus {
+    border-bottom-color: var(--visor);
+  }
+  .field select option {
+    background: #0d1526;
+    color: var(--ink);
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .stamp-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 18px 20px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    font-family: Impact, "Arial Black", system-ui, sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--red-dim);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .stamp-btn:hover { filter: brightness(1.06); }
+  .stamp-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--red-dim);
+  }
+
+  .bell-zone {
+    margin-top: 34px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--line);
+  }
+  .bell-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .bell-btn {
+    background: #f5b938;
+    color: #1a1203;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 22px;
+    font: inherit;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #a37412;
+    transition: transform .07s, box-shadow .07s;
+  }
+  .bell-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #a37412;
+  }
+  .rage-track {
+    flex: 1;
+    min-width: 180px;
+    height: 10px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+  .rage-fill {
+    height: 100%;
+    width: 8%;
+    background: linear-gradient(90deg, var(--visor), #f5b938, var(--red));
+    transition: width .2s ease;
+  }
+  .clerk-line {
+    margin: 14px 0 0;
+    font-size: 15px;
+    color: var(--teal);
+    min-height: 24px;
+  }
+
+  /* Thermal paper receipt */
+  .receipt-slot {
+    border-top: 6px solid #1d2638;
+    padding-top: 0;
+    position: relative;
+  }
+  .receipt {
+    background: var(--paper);
+    color: var(--paper-ink);
+    padding: 26px 24px 32px;
+    position: relative;
+    box-shadow: 0 22px 50px rgba(0,0,0,0.55);
+    clip-path: polygon(
+      0 0, 100% 0, 100% calc(100% - 10px),
+      96% 100%, 92% calc(100% - 10px), 88% 100%, 84% calc(100% - 10px),
+      80% 100%, 76% calc(100% - 10px), 72% 100%, 68% calc(100% - 10px),
+      64% 100%, 60% calc(100% - 10px), 56% 100%, 52% calc(100% - 10px),
+      48% 100%, 44% calc(100% - 10px), 40% 100%, 36% calc(100% - 10px),
+      32% 100%, 28% calc(100% - 10px), 24% 100%, 20% calc(100% - 10px),
+      16% 100%, 12% calc(100% - 10px), 8% 100%, 4% calc(100% - 10px),
+      0 100%
+    );
+    transition: transform .18s ease;
+  }
+  .receipt.slam {
+    animation: slamAnim .24s ease;
+  }
+  @keyframes slamAnim {
+    0% { transform: scale(1.03) rotate(-1deg); }
+    45% { transform: scale(0.98) rotate(0.6deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .r-head {
+    text-align: center;
+    border-bottom: 1px dashed #333;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .r-head strong {
+    display: block;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+  }
+  .r-head span {
+    font-size: 11px;
+    color: #555;
+  }
+  .r-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    margin: 7px 0;
+  }
+  .r-sep {
+    border-top: 1px dashed #333;
+    margin: 12px 0;
+  }
+  .r-big {
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .r-stamp {
+    position: absolute;
+    right: 18px;
+    top: 46%;
+    transform: rotate(-13deg);
+    border: 4px solid #c91818;
+    color: #c91818;
+    padding: 6px 12px;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.88;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  .r-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .r-actions button {
+    flex: 1;
+    min-width: 140px;
+    padding: 11px 14px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: border-color .15s, color .15s;
+  }
+  .r-actions button:hover {
+    border-color: var(--visor);
+    color: var(--visor);
+  }
+
+  .foot {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; text-align: left; }
+    .logo-img { width: 120px; height: 120px; }
+    .counter-grid { grid-template-columns: 1fr; gap: 36px; }
+    .row-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="ticker-bar">
+    <div><span class="status-dot"></span>WINDOW #04 OPEN &middot; DEC 26 NATIONAL RETURN DAY</div>
+    <div class="nav-links">
+      <a href="https://pump.fun/coin/3vN7o6zzGUMyUQaGzQiyzfRPLEXWr9y2gq1WNeWUG38r" target="_blank" rel="noopener">pump.fun</a>
+      <a href="https://x.com/PKunkle1992" target="_blank" rel="noopener">@PKunkle1992</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <img class="logo-img" src="logo.jpg" alt="Return Desk raccoon clerk mascot">
+      <div>
+        <p class="kicker">$RETURNDESK &middot; SOLANA</p>
+        <h1>RETURN DESK</h1>
+        <p class="tagline">Dec 26. No receipt. Store credit only. Toss your worst 2026 trench bag on the counter and get stamped.</p>
+        <div class="ca-row">
+          <span class="ca-label">CA</span>
+          <span class="ca-code" id="caText">3vN7o6zzGUMyUQaGzQiyzfRPLEXWr9y2gq1WNeWUG38r</span>
+          <button class="btn-inline" id="copyCaBtn" type="button">Copy CA</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="counter-grid">
+      <div>
+        <h2 class="section-title">
+          <span>STEP 1 // DROP BAG ON COUNTER</span>
+          <span id="ticketNum">TICKET #026</span>
+        </h2>
+
+        <div class="field">
+          <label for="bagTicker">Bag Ticker</label>
+          <input id="bagTicker" type="text" value="$SANTA420" maxlength="18" placeholder="$WHATEVER">
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="entryMc">Entry Market Cap ($)</label>
+            <input id="entryMc" type="number" value="420000" min="1" step="1000">
+          </div>
+          <div class="field">
+            <label for="currMc">Current Market Cap ($)</label>
+            <input id="currMc" type="number" value="6400" min="0" step="100">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="excuse">Reason For Buying</label>
+          <select id="excuse">
+            <option value="DEV SEEMED BASED">Dev seemed based in the Telegram</option>
+            <option value="IT HAD A HAT">The animal was wearing a hat</option>
+            <option value="3AM GREEN CANDLE">Saw a 3am green candle and panicked</option>
+            <option value="CT CALLED IT GENERATIONAL">Timeline called it generational</option>
+            <option value="DID NOT CHECK TOP 10">Did not check top 10 holders</option>
+            <option value="THOUGHT IT WAS THE REAL ONE">Bought the wrong CA with conviction</option>
+          </select>
+        </div>
+
+        <button class="stamp-btn" id="stampBtn" type="button">STAMP RETURN</button>
+
+        <div class="bell-zone">
+          <div class="section-title">
+            <span>NEED A MANAGER?</span>
+            <span id="dingCount">0 DINGS</span>
+          </div>
+          <div class="bell-row">
+            <button class="bell-btn" id="bellBtn" type="button">RING BELL</button>
+            <div class="rage-track" aria-label="Clerk patience meter">
+              <div class="rage-fill" id="rageFill"></div>
+            </div>
+          </div>
+          <p class="clerk-line" id="clerkLine">"Next in line. Keep your bags off the scanner."</p>
+        </div>
+      </div>
+
+      <div class="receipt-slot">
+        <div class="receipt" id="receiptEl">
+          <div class="r-head">
+            <strong>RETURN DESK #04</strong>
+            <span>DEC 26 &middot; SOLANA TRENCHES BRANCH</span>
+          </div>
+
+          <div class="r-line"><span>ITEM</span><span id="rTicker">$SANTA420</span></div>
+          <div class="r-line"><span>ENTRY MC</span><span id="rEntry">$420,000</span></div>
+          <div class="r-line"><span>CURRENT MC</span><span id="rCurr">$6,400</span></div>
+          <div class="r-line"><span>DAMAGE</span><span id="rDrawdown">-98.5%</span></div>
+          <div class="r-sep"></div>
+          <div class="r-line"><span>EXCUSE</span><span id="rExcuse">DEV SEEMED BASED</span></div>
+          <div class="r-line"><span>CODE</span><span id="rCode">ERR-404: DEV ASLEEP</span></div>
+          <div class="r-sep"></div>
+          <div class="r-line r-big"><span>STORE CREDIT</span><span id="rCredit">14 TRENCH BUCKS</span></div>
+          <div class="r-line"><span>CASH REFUND</span><span>$0.00</span></div>
+          <div class="r-sep"></div>
+          <div class="r-line"><span>POLICY</span><span>NO RECEIPT &middot; FINAL SALE</span></div>
+
+          <div class="r-stamp" id="rStamp">STORE CREDIT ONLY</div>
+        </div>
+
+        <div class="r-actions">
+          <button id="copyReceiptBtn" type="button">Copy Receipt For X</button>
+          <button id="randomBagBtn" type="button">Random 2026 Bag</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>$RETURNDESK &middot; Meme coin with zero intrinsic value. Not financial advice.</span>
+      <span><a href="https://pump.fun/coin/3vN7o6zzGUMyUQaGzQiyzfRPLEXWr9y2gq1WNeWUG38r" target="_blank" rel="noopener">pump.fun</a> &middot; <a href="https://x.com/PKunkle1992" target="_blank" rel="noopener">@PKunkle1992</a></span>
+    </footer>
+  </main>
+
+<script>
+(() => {
+  const CA = "3vN7o6zzGUMyUQaGzQiyzfRPLEXWr9y2gq1WNeWUG38r";
+  const SITE = "https://pumpyard.github.io/returndesk/";
+  let ticket = 26;
+  let dings = 0;
+  let audioCtx = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function playTone(type) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      if (type === "bell") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(1760, now);
+        osc.frequency.exponentialRampToValueAtTime(1740, now + 0.45);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.55);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.56);
+      } else {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+        gain.gain.setValueAtTime(0.26, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.13);
+      }
+    } catch {}
+  }
+
+  function fmtUsd(n) {
+    const num = Math.max(0, Number(n) || 0);
+    return "$" + num.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  }
+
+  const codes = [
+    [95, "ERR-404: DEV ASLEEP"],
+    [80, "CODE 999: TOP TICKED"],
+    [50, "CODE 502: LIQUIDITY EVAPORATED"],
+    [1,  "CODE 206: STILL COPING"],
+  ];
+
+  function stampReceipt(playAudio = true) {
+    const rawTicker = ($("bagTicker").value || "$BAG").trim().toUpperCase();
+    const ticker = rawTicker.startsWith("$") ? rawTicker : "$" + rawTicker;
+    const entry = Math.max(1, Number($("entryMc").value) || 100000);
+    const curr = Math.max(0, Number($("currMc").value) || 0);
+    const excuse = $("excuse").value;
+
+    const pct = ((curr - entry) / entry) * 100;
+    const lossPct = Math.max(0, -pct);
+    let code = "CODE 000: IN PROFIT?!";
+    let stamp = "DENIED: GREEN BAG";
+    let credit = "0 TRENCH BUCKS";
+
+    if (pct < 0) {
+      for (const [minLoss, label] of codes) {
+        if (lossPct >= minLoss) { code = label; break; }
+      }
+      stamp = lossPct >= 90 ? "STORE CREDIT ONLY" : "NO CASH REFUNDS";
+      const bucks = Math.max(1, Math.round((lossPct / 100) * Math.log10(entry + 10) * 3.1));
+      credit = bucks + " TRENCH BUCKS";
+    }
+
+    ticket += 1;
+    $("ticketNum").textContent = "TICKET #" + String(ticket).padStart(3, "0");
+    $("rTicker").textContent = ticker;
+    $("rEntry").textContent = fmtUsd(entry);
+    $("rCurr").textContent = fmtUsd(curr);
+    $("rDrawdown").textContent = (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
+    $("rExcuse").textContent = excuse;
+    $("rCode").textContent = code;
+    $("rCredit").textContent = credit;
+    $("rStamp").textContent = stamp;
+
+    const el = $("receiptEl");
+    el.classList.remove("slam");
+    void el.offsetWidth;
+    el.classList.add("slam");
+    if (playAudio) playTone("stamp");
+  }
+
+  const presets = [
+    ["$SANTA420", 420000, 6400, "DEV SEEMED BASED"],
+    ["$ELFWIF", 890000, 19000, "IT HAD A HAT"],
+    ["$AIJINGLE", 1400000, 8200, "CT CALLED IT GENERATIONAL"],
+    ["$REINDEER99", 260000, 3100, "3AM GREEN CANDLE"],
+    ["$XMAS6900", 510000, 44000, "DID NOT CHECK TOP 10"],
+    ["$CHIMNEY", 180000, 1100, "THOUGHT IT WAS THE REAL ONE"],
+  ];
+  let presetIdx = 0;
+
+  const quips = [
+    "\"Sir, the blockchain is final sale.\"",
+    "\"No receipt, no Solana. Read the sign.\"",
+    "\"I am the manager.\"",
+    "\"Ring that bell one more time and I'm docking your store credit.\"",
+    "\"Security is just two raccoons in high-vis vests.\"",
+    "\"We do not accept screenshots of DexScreener as proof of purchase.\"",
+    "\"Store credit expires five minutes before you bought.\"",
+  ];
+
+  $("stampBtn").addEventListener("click", () => stampReceipt(true));
+
+  $("randomBagBtn").addEventListener("click", () => {
+    presetIdx = (presetIdx + 1) % presets.length;
+    const [t, e, c, ex] = presets[presetIdx];
+    $("bagTicker").value = t;
+    $("entryMc").value = e;
+    $("currMc").value = c;
+    $("excuse").value = ex;
+    stampReceipt(true);
+  });
+
+  $("bellBtn").addEventListener("click", () => {
+    dings += 1;
+    playTone("bell");
+    $("dingCount").textContent = dings + (dings === 1 ? " DING" : " DINGS");
+    const pct = Math.min(100, 8 + dings * 14);
+    $("rageFill").style.width = pct + "%";
+    $("clerkLine").textContent = quips[(dings - 1) % quips.length];
+  });
+
+  $("copyCaBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(CA);
+      $("copyCaBtn").textContent = "Copied";
+      setTimeout(() => ($("copyCaBtn").textContent = "Copy CA"), 1400);
+    } catch {}
+  });
+
+  $("copyReceiptBtn").addEventListener("click", async () => {
+    const txt = [
+      "=== RETURN DESK #04 (DEC 26) ===",
+      "BAG: " + $("rTicker").textContent + " (" + $("rDrawdown").textContent + ")",
+      "REASON: " + $("rExcuse").textContent,
+      "VERDICT: " + $("rStamp").textContent + " -> " + $("rCredit").textContent,
+      "$RETURNDESK | " + SITE,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(txt);
+      $("copyReceiptBtn").textContent = "Receipt Copied";
+      setTimeout(() => ($("copyReceiptBtn").textContent = "Copy Receipt For X"), 1500);
+    } catch {}
+  });
+
+  stampReceipt(false);
+})();
+</script>
+</body>
+</html>
